@@ -1,0 +1,6 @@
+_site/
+.feed-cache/
+__pycache__/
+*.pyc
+.env
+screenshots/

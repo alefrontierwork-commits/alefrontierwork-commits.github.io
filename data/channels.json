@@ -1,0 +1,38 @@
+[
+  {
+    "id": "workflow-tools",
+    "feed": "https://rss.blog.naver.com/wlss7.xml",
+    "site": "https://blog.naver.com/wlss7",
+    "source_language": "ko"
+  },
+  {
+    "id": "ai-experiments",
+    "feed": "https://raphaelstory777.tistory.com/rss",
+    "site": "https://raphaelstory777.tistory.com/",
+    "source_language": "ko"
+  },
+  {
+    "id": "network",
+    "feed": "https://raphaelscomsatstation.blogspot.com/feeds/posts/default?alt=rss",
+    "site": "https://raphaelscomsatstation.blogspot.com/",
+    "source_language": "en"
+  },
+  {
+    "id": "data-processing",
+    "feed": "https://raphaelcomsatstation.blogspot.com/feeds/posts/default?alt=rss",
+    "site": "https://raphaelcomsatstation.blogspot.com/",
+    "source_language": "en"
+  },
+  {
+    "id": "unity",
+    "feed": "https://ochosblogg.blogspot.com/feeds/posts/default?alt=rss",
+    "site": "https://ochosblogg.blogspot.com/",
+    "source_language": "en"
+  },
+  {
+    "id": "unreal",
+    "feed": "https://raphaelscovertops.blogspot.com/feeds/posts/default?alt=rss",
+    "site": "https://raphaelscovertops.blogspot.com/",
+    "source_language": "en"
+  }
+]

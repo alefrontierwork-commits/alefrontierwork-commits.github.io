@@ -1,0 +1,65 @@
+name: Build and deploy AleFrontier Field Logs
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified site to GitHub Pages
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 */2 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: alefrontier-field-logs
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run local contract tests
+        run: python3 -B -m unittest discover -s tests -v && node --check assets/app.js
+      - name: Restore last successful feeds
+        uses: actions/cache/restore@v4
+        with:
+          path: .feed-cache/feeds.json
+          key: fields-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: fields-v1-
+      - name: Collect, validate and build
+        run: |
+          mkdir -p .feed-cache
+          if [ ! -f .feed-cache/feeds.json ]; then cp data/feeds.json .feed-cache/feeds.json; fi
+          python3 -B scripts/feed.py collect --out .feed-cache/feeds.json
+          python3 -B scripts/feed.py validate --out .feed-cache/feeds.json
+          python3 -B scripts/build.py --feeds .feed-cache/feeds.json
+      - name: Save feed cache
+        uses: actions/cache/save@v4
+        with:
+          path: .feed-cache/feeds.json
+          key: fields-v1-${{ github.run_id }}-${{ github.run_attempt }}
+        continue-on-error: true
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publish == true)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
