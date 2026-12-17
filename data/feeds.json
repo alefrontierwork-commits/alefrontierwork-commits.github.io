@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T15:11:48+00:00",
+  "generated_at": "2026-12-17T15:20:51+00:00",
   "channels": [
     {
       "id": "workflow-tools",
@@ -7,17 +7,17 @@
       "posts": [
         {
           "url": "https://blog.naver.com/wlss7/224496241532?fromRss=true&trackingCode=rss",
-          "title": "Open source post 1",
+          "title": "엑셀 XLOOKUP 사용법: 담당자 ID로 부서 자동으로 불러오기",
           "published_at": "2026-11-30T03:00:00+00:00"
         },
         {
           "url": "https://blog.naver.com/wlss7/224494942657?fromRss=true&trackingCode=rss",
-          "title": "Open source post 2",
+          "title": "[Office365] 엑셀 조건부 서식으로 마감일 지난 업무 자동 표시하기 (완료·빈 날짜 제외)",
           "published_at": "2026-11-28T00:00:00+00:00"
         },
         {
           "url": "https://blog.naver.com/wlss7/224483967602?fromRss=true&trackingCode=rss",
-          "title": "Open source post 3",
+          "title": "Excel 상태 값 드롭 다운으로 잘못된 입력 줄이기",
           "published_at": "2026-11-24T00:00:00+00:00"
         }
       ]
@@ -28,17 +28,17 @@
       "posts": [
         {
           "url": "https://raphaelstory777.tistory.com/142",
-          "title": "Open source post 1",
+          "title": "[AI] MCP 서버 연결 실패 해결 방법: Claude Code 로그로 경로 오류 찾기",
           "published_at": "2026-11-30T00:00:30+00:00"
         },
         {
           "url": "https://raphaelstory777.tistory.com/141",
-          "title": "Open source post 2",
+          "title": "[AI] Claude Code MCP 설정 파일 위치 총정리 — local·project·user 범위가 헷갈릴 때 확인하는 방법",
           "published_at": "2026-11-23T15:00:14+00:00"
         },
         {
           "url": "https://raphaelstory777.tistory.com/140",
-          "title": "Open source post 3",
+          "title": "[AI] Claude Code MCP 서버를 등록했는데 안 보일 때",
           "published_at": "2026-11-23T00:00:25+00:00"
         }
       ]
@@ -49,17 +49,17 @@
       "posts": [
         {
           "url": "https://raphaelscomsatstation.blogspot.com/2026/11/ec2.html",
-          "title": "Open source post 1",
+          "title": "EC2 개인키 권한 오류와 서버 거부 구분",
           "published_at": "2026-11-30T00:00:00+00:00"
         },
         {
           "url": "https://raphaelscomsatstation.blogspot.com/2026/11/ec2-ssh-connection-timed-out-22-ip.html",
-          "title": "Open source post 2",
+          "title": "EC2 SSH Connection timed out? 보안 그룹 인바운드 규칙(포트 22·내 IP) 확인법",
           "published_at": "2026-11-24T00:00:00+00:00"
         },
         {
           "url": "https://raphaelscomsatstation.blogspot.com/2026/11/ec2-ssh-connection-timed-out-ip.html",
-          "title": "Open source post 3",
+          "title": "EC2 SSH 접속 시간 초과(Connection timed out) 해결: 보안 그룹·퍼블릭 IP·라우팅 점검 순서",
           "published_at": "2026-11-23T00:00:00+00:00"
         }
       ]
@@ -70,17 +70,17 @@
       "posts": [
         {
           "url": "https://raphaelcomsatstation.blogspot.com/2026/11/pytorch-modeleval-inferencemode.html",
-          "title": "Open source post 1",
+          "title": "PyTorch 추론 메모리 줄이기: model.eval()만으로 부족한 이유와 inference_mode 비교",
           "published_at": "2026-11-27T00:00:00+00:00"
         },
         {
           "url": "https://raphaelcomsatstation.blogspot.com/2026/11/pytorch-emptycache-cuda-oom_0292472837.html",
-          "title": "Open source post 2",
+          "title": "PyTorch empty_cache()로 CUDA OOM이 안 풀리는 이유: 캐시가 아니라 남은 참조를 찾아야 해요",
           "published_at": "2026-11-26T00:00:00+00:00"
         },
         {
           "url": "https://raphaelcomsatstation.blogspot.com/2026/11/pytorch-cuda-oom.html",
-          "title": "Open source post 3",
+          "title": "PyTorch CUDA OOM, 배치 크기를 얼마나 줄여야 할까? 배치별 최대 메모리를 재서 한 번에 정하는 법",
           "published_at": "2026-11-25T00:00:00+00:00"
         }
       ]
@@ -91,17 +91,17 @@
       "posts": [
         {
           "url": "https://ochosblogg.blogspot.com/2026/11/getcomponent-null.html",
-          "title": "Open source post 1",
+          "title": "GetComponent가 null을 반환할 때",
           "published_at": "2026-11-30T00:00:00+00:00"
         },
         {
           "url": "https://ochosblogg.blogspot.com/2026/11/unity-inspector-nonemissing.html",
-          "title": "Open source post 2",
+          "title": "Unity Inspector 필드가 None·Missing으로 비어 있을 때 원인 구분과 해결법",
           "published_at": "2026-11-24T00:00:00+00:00"
         },
         {
           "url": "https://ochosblogg.blogspot.com/2026/11/unity-nullreferenceexception-console.html",
-          "title": "Open source post 3",
+          "title": "Unity NullReferenceException 오류 줄 찾는 법: Console 스택 트레이스 읽기",
           "published_at": "2026-11-23T00:00:00+00:00"
         }
       ]
@@ -112,17 +112,17 @@
       "posts": [
         {
           "url": "https://raphaelscovertops.blogspot.com/2026/11/blog-post_30.html",
-          "title": "Open source post 1",
+          "title": "언리얼 블루프린트 점프 구현과 장애물 충돌 확인 방법",
           "published_at": "2026-11-30T00:00:00+00:00"
         },
         {
           "url": "https://raphaelscovertops.blogspot.com/2026/11/wasd-enhanced-input.html",
-          "title": "Open source post 2",
+          "title": "언리얼 블루프린트 WASD 이동 연결하기 — Enhanced Input 적용 방법",
           "published_at": "2026-11-24T00:00:00+00:00"
         },
         {
           "url": "https://raphaelscovertops.blogspot.com/2026/11/5-gamemodeplayer-start-spring-arm.html",
-          "title": "Open source post 3",
+          "title": "언리얼 엔진 GameMode·Player Start 설정법: Spring Arm 카메라로 플레이어 시작하기",
           "published_at": "2026-11-20T00:00:00+00:00"
         }
       ]

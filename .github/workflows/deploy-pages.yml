@@ -27,8 +27,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .feed-cache/feeds.json
-          key: fields-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: fields-v1-
+          key: fields-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: fields-v2-
       - name: Collect, validate and build
         run: |
           mkdir -p .feed-cache
@@ -40,7 +40,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .feed-cache/feeds.json
-          key: fields-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          key: fields-v2-${{ github.run_id }}-${{ github.run_attempt }}
         continue-on-error: true
       - name: Upload the Pages artifact
         uses: actions/upload-pages-artifact@v4

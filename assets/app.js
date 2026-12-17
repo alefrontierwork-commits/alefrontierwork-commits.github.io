@@ -74,7 +74,7 @@ async function updateLatestPosts() {
       const list = panel.querySelector('.latest');
       for (const post of row.posts.slice(0, 3)) {
         try {
-          if (typeof post.title !== 'string' || !post.title.trim() || post.title.length > 140) continue;
+          if (typeof post.title !== 'string' || !post.title.trim() || post.title.length > 240) continue;
           const url = new URL(post.url);
           if (url.protocol !== 'https:' || url.hostname !== host || url.username || url.password || (url.port && url.port !== '443')) continue;
           const li = document.createElement('li'), a = document.createElement('a');

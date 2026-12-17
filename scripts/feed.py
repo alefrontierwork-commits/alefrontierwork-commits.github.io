@@ -15,7 +15,7 @@ from xml.etree import ElementTree as ET
 MAX_BYTES=2_000_000
 EXPECTED=('workflow-tools','ai-experiments','network','data-processing','unity','unreal')
 ATOM='{http://www.w3.org/2005/Atom}'
-SAFE_ENGLISH=re.compile(r"""[A-Za-z0-9\s.,;:!?()\[\]/_+@#&%="'’‘“”–—-]+""")
+TITLE_LIMIT=240
 
 def url_ok(url, hosts):
     if not isinstance(url,str) or not url or len(url)>2048 or re.search(r'[\s\x00-\x1f\x7f\\]',url): return False
@@ -47,13 +47,12 @@ class PlainText(HTMLParser):
     def __init__(self): super().__init__(convert_charrefs=True); self.parts=[]
     def handle_data(self,data): self.parts.append(data)
 
-def english_title(string, n, language):
+def display_title(string):
     p=PlainText()
     p.feed(unescape(string or ''))
-    title=' '.join(' '.join(p.parts).split())[:140]
-    if language!='en' or not title or not SAFE_ENGLISH.fullmatch(title) or not re.search('[A-Za-z]',title):
-        return f'Open source post {n}'
-    return title
+    # Keep Unicode script and punctuation; remove invisible direction overrides.
+    raw=re.sub(r'[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]', '', ''.join(p.parts))
+    return ' '.join(raw.split())[:TITLE_LIMIT]
 
 def parse_date(s):
     if not s: return None
@@ -73,13 +72,14 @@ def parse(raw, channel):
         atom=node.tag.endswith('}entry')
         link=next((e.get('href') for e in node.findall(ATOM+'link') if e.get('rel','alternate')=='alternate'),'') if atom else node.findtext('link')
         if not url_ok(link,post_hosts(channel)) or link==channel['site']: continue
-        title=node.findtext(ATOM+'title' if atom else 'title')
+        title=display_title(node.findtext(ATOM+'title' if atom else 'title'))
+        if not title: continue
         stamp=parse_date((node.findtext(ATOM+'published') or node.findtext(ATOM+'updated')) if atom else node.findtext('pubDate'))
         if any(row[0]==link for row in candidates): continue
         candidates.append((link,title,stamp))
     candidates.sort(key=lambda row: row[2] or '',reverse=True)
-    return [dict(url=link,title=english_title(title,i,channel['source_language']),published_at=stamp)
-            for i,(link,title,stamp) in enumerate(candidates[:3],1)]
+    return [dict(url=link,title=title,published_at=stamp)
+            for link,title,stamp in candidates[:3]]
 
 def read(path, fallback):
     return json.loads(path.read_text(encoding='utf-8')) if path.exists() else fallback
@@ -97,7 +97,7 @@ def validate(config,payload):
         for post in posts:
             if set(post)!= {'url','title','published_at'} or not url_ok(post['url'],post_hosts(cfg)) or post['url'] in seen: raise ValueError('Invalid link')
             seen.add(post['url'])
-            if not (isinstance(post['title'],str) and 0<len(post['title'])<=140 and SAFE_ENGLISH.fullmatch(post['title']) and re.search('[A-Za-z]',post['title'])): raise ValueError('Invalid title')
+            if not (isinstance(post['title'],str) and 0<len(post['title'])<=TITLE_LIMIT and post['title']==post['title'].strip() and all(ord(ch)>=32 and ord(ch)!=127 for ch in post['title'])): raise ValueError('Invalid title')
             if post['published_at'] is not None and parse_date(post['published_at'])!=post['published_at']: raise ValueError('Invalid post date')
 
 def collect(config,old,fetch=download,clock=lambda:datetime.now(timezone.utc)):

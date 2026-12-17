@@ -23,8 +23,15 @@ class FeedTest(unittest.TestCase):
     def test_success(self):
         got=collect(CFG,EMPTY,mock,DATE)
         self.assertEqual([x['status'] for x in got['channels']],['fresh']*6)
-        self.assertEqual(got['channels'][0]['posts'][0]['title'],'Open source post 1')
+        self.assertEqual(got['channels'][0]['posts'][0]['title'],'Testing RSS')
         self.assertEqual(got['channels'][2]['posts'][0]['title'],'Testing RSS')
+    def test_korean_title_preserved(self):
+        c=CFG[0]
+        title='데이터 처리 자동화: 첫 기록 📘'
+        self.assertEqual(parse(mock(c['feed'],title),c)[0]['title'],title)
+    def test_missing_title_not_replaced_with_placeholder(self):
+        c=CFG[0]
+        self.assertEqual(parse(mock(c['feed'],''),c),[])
     def test_stable_content(self):
         got=collect(CFG,EMPTY,mock,DATE)
         self.assertEqual(got,collect(CFG,got,mock,LATER))

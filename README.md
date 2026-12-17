@@ -8,7 +8,7 @@ From this folder, run `python -B scripts/build.py`, then `python -m http.server 
 
 ## Feed behavior
 
-The GitHub Actions build reads the six official feeds over HTTPS, validates the manifests and builds the Pages artifact. Recent post links remain on their original domains. Korean feed titles use neutral English link labels rather than invented translations. If a feed is down, the build keeps its last validated posts when available. The timestamp changes only when the post content changes. Feed cache goes to Actions cache, not into Git commits.
+The GitHub Actions build reads the six official feeds over HTTPS, validates the manifests and builds the Pages artifact. Recent post links remain on their original domains. Post links display their original RSS titles, including Korean; the site interface is English. If a feed is down, the build keeps its last validated posts when available. The timestamp changes only when the post content changes. Feed cache goes to Actions cache, not into Git commits.
 
 ## Deployment after owner approval
 
