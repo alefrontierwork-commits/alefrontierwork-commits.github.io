@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from feed import collect,parse,url_ok,validate
 ROOT=Path(__file__).resolve().parents[1]
-CFG=json.loads((ROOT/'data/channels.json').read_text())
+CFG=json.loads((ROOT/'data/channels.json').read_text(encoding='utf-8'))
 EMPTY=dict(generated_at=None,channels=[dict(id=c['id'],status='unavailable',posts=[]) for c in CFG])
 DATE=lambda:datetime(2026,12,18,tzinfo=timezone.utc)
 LATER=lambda:datetime(2026,12,19,tzinfo=timezone.utc)
@@ -19,7 +19,7 @@ def down(_): raise OSError('synthetic outage')
 
 class FeedTest(unittest.TestCase):
     def test_empty(self): validate(CFG,EMPTY)
-    def test_seed(self): validate(CFG,json.loads((ROOT/'data/feeds.json').read_text()))
+    def test_seed(self): validate(CFG,json.loads((ROOT/'data/feeds.json').read_text(encoding='utf-8')))
     def test_success(self):
         got=collect(CFG,EMPTY,mock,DATE)
         self.assertEqual([x['status'] for x in got['channels']],['fresh']*6)
@@ -63,9 +63,37 @@ class FeedTest(unittest.TestCase):
         xml=f'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Atom post</title><link rel="alternate" href="{site}one"/><updated>2026-12-18T00:00:00Z</updated></entry></feed>'.encode()
         self.assertEqual(parse(xml,CFG[2])[0]['title'],'Atom post')
     def test_public_html(self):
-        h=(ROOT/'index.html').read_text()
-        self.assertEqual(h.count('class="fly"'),6)
-        self.assertNotIn('AleFrontierLabs',h)
-        self.assertIn('<p>AleFrontier</p>',h)
-        for label in ('WORKFLOW TOOLS','AI EXPERIMENTS','DATA PROCESSING'): self.assertIn(label,h)
-        self.assertLess(h.index('id="who-title"'),h.index('class="scene"'))
+        from html.parser import HTMLParser
+        class Page(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.cards=[]; self.external=[]; self.canonical=None; self.og={}; self.images=[]
+            def handle_starttag(self,tag,attrs):
+                a=dict(attrs)
+                if tag=='article' and 'channel-card' in a.get('class','').split():
+                    self.cards.append((a.get('data-channel'),a.get('data-host')))
+                if tag=='a' and a.get('target')=='_blank':
+                    self.external.append(a)
+                if tag=='link' and a.get('rel')=='canonical': self.canonical=a.get('href')
+                if tag=='meta' and a.get('property','').startswith('og:'): self.og[a['property']]=a.get('content')
+                if tag=='img': self.images.append(a.get('src'))
+        h=(ROOT/'index.html').read_text(encoding='utf-8')
+        page=Page(); page.feed(h)
+        expected=[(c['id'],urlsplit(c['site']).hostname) for c in CFG]
+        self.assertEqual(page.cards,expected)
+        self.assertEqual(h.count('class="latest"'),6)
+        self.assertNotIn('class="fly"',h)
+        self.assertNotIn(' hidden',h)
+        self.assertEqual(page.canonical,'https://hub.alefrontier.com/')
+        self.assertEqual(page.og['og:url'],page.canonical)
+        self.assertEqual(page.og['og:image'],page.canonical+'assets/og-cover.png')
+        self.assertTrue((ROOT/'assets/og-cover.png').is_file())
+        self.assertIn('assets/guardians.png',page.images)
+        self.assertTrue(page.external)
+        for link in page.external:
+            self.assertTrue({'noopener','noreferrer'}<=set(link['rel'].split()))
+            self.assertEqual(urlsplit(link['href']).scheme,'https')
+        for label in ('WORKFLOW TOOLS','AI EXPERIMENTS','NETWORK','DATA PROCESSING','UNITY','UNREAL ENGINE'):
+            self.assertIn(label,h)
+        self.assertIn('id="feed-status"',h)
+        self.assertIn('id="footer-updated"',h)

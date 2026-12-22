@@ -1,6 +1,6 @@
 # AleFrontier Field Logs
 
-A single English-language page with Raphael’s forest artwork, six glowing navigation orbs, and links to the six blogs. It does not collect visitor data and does not sell anything.
+A single English-language page with Raphael’s forest artwork in a compact hero, six visible channel cards and dated recent post links. It does not collect visitor data and does not sell anything.
 
 ## Preview without publishing
 
@@ -8,7 +8,7 @@ From this folder, run `python -B scripts/build.py`, then `python -m http.server 
 
 ## Feed behavior
 
-The GitHub Actions build reads the six official feeds over HTTPS, validates the manifests and builds the Pages artifact. Recent post links remain on their original domains. Post links display their original RSS titles, including Korean; the site interface is English. If a feed is down, the build keeps its last validated posts when available. The timestamp changes only when the post content changes. Feed cache goes to Actions cache, not into Git commits.
+The GitHub Actions build reads the six official feeds over HTTPS, validates the manifests and builds the Pages artifact. Recent post links remain on their original domains. Post links display their original RSS titles, including Korean; the site interface is English. If a feed is down, the build keeps its last validated posts when available. The displayed data-update timestamp changes only when the post content changes; it is not the last successful workflow-run time. Feed cache goes to Actions cache, not into Git commits.
 
 ## Deployment after owner approval
 
