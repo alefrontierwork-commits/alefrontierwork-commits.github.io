@@ -89,6 +89,9 @@ class FeedTest(unittest.TestCase):
         self.assertEqual(page.og['og:image'],page.canonical+'assets/og-cover.png')
         self.assertTrue((ROOT/'assets/og-cover.png').is_file())
         self.assertIn('assets/guardians.png',page.images)
+        self.assertIn('assets/logo-mark.png',page.images)
+        self.assertTrue((ROOT/'assets/logo-mark.png').is_file())
+        self.assertEqual((ROOT/'assets/favicon.png').read_bytes(),(ROOT/'assets/logo-mark.png').read_bytes())
         self.assertTrue(page.external)
         for link in page.external:
             self.assertTrue({'noopener','noreferrer'}<=set(link['rel'].split()))
