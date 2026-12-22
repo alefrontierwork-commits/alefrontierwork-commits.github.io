@@ -100,3 +100,8 @@ class FeedTest(unittest.TestCase):
             self.assertIn(label,h)
         self.assertIn('id="feed-status"',h)
         self.assertIn('id="footer-updated"',h)
+        for title in ('Raphael’s Command Center', 'Raphael’s Engineering Bay', 'Raphael’s Comsat Station',
+                      'Raphael’s Robotics Facility', 'Raphael’s Science Facility', 'Raphael’s Covert Ops'):
+            self.assertIn(f'<h3 class="card-title">{title}</h3>',h)
+            self.assertIn(f'Recent posts from {title}',h)
+            self.assertIn(f'Open {title} blog',h)
