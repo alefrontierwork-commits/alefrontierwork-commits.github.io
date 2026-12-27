@@ -85,8 +85,9 @@ def read(path, fallback):
     return json.loads(path.read_text(encoding='utf-8')) if path.exists() else fallback
 
 def validate(config,payload):
-    if set(payload)!= {'generated_at','channels'} or tuple(c['id'] for c in config)!=EXPECTED: raise ValueError('Wrong manifest')
-    if payload['generated_at'] is not None and parse_date(payload['generated_at'])!=payload['generated_at']: raise ValueError('Invalid timestamp')
+    if set(payload)-{'checked_at'}!= {'generated_at','channels'} or tuple(c['id'] for c in config)!=EXPECTED: raise ValueError('Wrong manifest')
+    for key in ('generated_at','checked_at'):
+        if payload.get(key) is not None and parse_date(payload[key])!=payload[key]: raise ValueError('Invalid timestamp')
     rows=payload['channels']
     if not isinstance(rows,list) or tuple(row['id'] for row in rows)!=EXPECTED: raise ValueError('Wrong channels')
     for cfg,row in zip(config,rows):
@@ -105,6 +106,7 @@ def collect(config,old,fetch=download,clock=lambda:datetime.now(timezone.utc)):
         validate(config,old)
     except (KeyError,TypeError,ValueError):
         old={'generated_at':None,'channels':[]}
+    checked=False
     prior={x['id']:x for x in old['channels']}
     rows=[]
     for c in config:
@@ -112,6 +114,7 @@ def collect(config,old,fetch=download,clock=lambda:datetime.now(timezone.utc)):
             posts=parse(fetch(c['feed']),c)
             if not posts: raise ValueError('No eligible public post')
             status='fresh'
+            checked=True
         except (OSError,HTTPException,ValueError,ET.ParseError):
             posts=prior.get(c['id'],{}).get('posts',[])
             status='stale' if posts else 'unavailable'
@@ -119,7 +122,10 @@ def collect(config,old,fetch=download,clock=lambda:datetime.now(timezone.utc)):
     signature=lambda rows:[(r['id'],r['posts']) for r in rows]
     changed=signature(rows)!=signature(old['channels']) and any(r['posts'] for r in rows)
     now=clock().astimezone(timezone.utc).isoformat(timespec='seconds')
+    # generated_at = when the posts last changed; checked_at = last time a feed was read successfully.
     result=dict(generated_at=now if changed else old['generated_at'],channels=rows)
+    checked_at=now if checked else old.get('checked_at')
+    if checked_at: result['checked_at']=checked_at
     validate(config,result)
     return result
 

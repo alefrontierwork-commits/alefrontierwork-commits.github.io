@@ -34,7 +34,19 @@ class FeedTest(unittest.TestCase):
         self.assertEqual(parse(mock(c['feed'],''),c),[])
     def test_stable_content(self):
         got=collect(CFG,EMPTY,mock,DATE)
-        self.assertEqual(got,collect(CFG,got,mock,LATER))
+        again=collect(CFG,got,mock,LATER)
+        self.assertEqual(got['generated_at'],again['generated_at'])
+        self.assertEqual(got['channels'],again['channels'])
+        self.assertEqual(again['checked_at'],'2026-12-19T00:00:00+00:00')
+        validate(CFG,again)
+    def test_checked_at_kept_on_full_failure(self):
+        got=collect(CFG,EMPTY,mock,DATE)
+        stale=collect(CFG,got,down,LATER)
+        self.assertEqual(stale['checked_at'],got['checked_at'])
+    def test_checked_at_validated(self):
+        bad=dict(EMPTY,checked_at='yesterday')
+        with self.assertRaises(ValueError): validate(CFG,bad)
+        with self.assertRaises(ValueError): validate(CFG,dict(EMPTY,extra=1))
     def test_changes(self):
         got=collect(CFG,EMPTY,mock,DATE)
         newer=collect(CFG,got,lambda u:mock(u,'New post'),LATER)
@@ -51,6 +63,7 @@ class FeedTest(unittest.TestCase):
         self.assertTrue(all(i['status']=='stale' for i in stale['channels']))
         self.assertEqual([i['posts'] for i in stale['channels']],[i['posts'] for i in got['channels']])
         self.assertEqual(collect(CFG,EMPTY,down,DATE),EMPTY)
+        self.assertNotIn('checked_at',collect(CFG,EMPTY,down,DATE))
     def test_url_policy(self):
         for value in ('javascript:alert(1)','http://blog.naver.com/test','https://blog.naver.com.evil.test/','https://name@blog.naver.com/','https://blog.naver.com:8080/','https://blog.naver.com/has space'):
             self.assertFalse(url_ok(value,{'blog.naver.com'}))

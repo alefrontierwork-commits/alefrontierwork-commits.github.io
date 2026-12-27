@@ -79,7 +79,9 @@ function renderFeed(data) {
     }
   }
   const updatedAt = validDate(data.generated_at);
-  const updated = updatedAt ? 'Data updated: ' + formatUpdated.format(updatedAt) + ' KST' :
+  const checkedAt = validDate(data.checked_at);
+  const updated = updatedAt ? 'Data updated: ' + formatUpdated.format(updatedAt) + ' KST' +
+    (checkedAt ? ' · Last checked: ' + formatUpdated.format(checkedAt) + ' KST' : '') :
     'Feed update time unavailable';
   const prefix = [stale ? 'Some channels showing last available posts' : '',
                   unavailable ? 'Some feeds unavailable' : ''].filter(Boolean).join(' · ');
